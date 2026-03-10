@@ -25,10 +25,10 @@ contract AresApprovalCouncil {
     bool public isSealed;
 
     constructor(address bootstrap_, address timelock_, address treasury_, address[] memory approvers, uint256 threshold_) {
-        require(bootstrap_ != address(0), "ARES_ZERO_BOOT");
-        require(timelock_ != address(0), "ARES_ZERO_TIMELOCK");
-        require(treasury_ != address(0), "ARES_ZERO_TREASURY");
-        require(threshold_ > 0, "ARES_BAD_THRESHOLD");
+        require(bootstrap_ != address(0), "zero bootstrap");
+        require(timelock_ != address(0), "zero timelock");
+        require(treasury_ != address(0), "zero treasury");
+        require(threshold_ > 0, "bad threshold");
 
         bootstrap = bootstrap_;
         timelock = timelock_;
@@ -38,7 +38,7 @@ contract AresApprovalCouncil {
         for (uint256 i = 0; i < approvers.length; i++) {
             _setApprover(approvers[i], true);
         }
-        require(approverCount >= threshold, "ARES_THRESHOLD_GT_N");
+        require(approverCount >= threshold, "threshold");
     }
 
     modifier onlyBootstrap() {
@@ -52,11 +52,11 @@ contract AresApprovalCouncil {
     }
 
     function _onlyBootstrap() private view {
-        require(!isSealed && msg.sender == bootstrap, "ARES_ONLY_BOOT");
+        require(!isSealed && msg.sender == bootstrap, "only bootstrap");
     }
 
     function _onlyTimelockSelf() private view {
-        require(msg.sender == timelock, "ARES_ONLY_TIMELOCK");
+        require(msg.sender == timelock, "only timelock");
     }
 
     function seal() external onlyBootstrap {

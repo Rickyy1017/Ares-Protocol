@@ -138,7 +138,7 @@ contract AresTreasurySystemTest is Test {
         proposalBook.commit{value: 0.1 ether}(commitment);
 
         vm.prank(eric);
-        vm.expectRevert(bytes("ARES_REVEAL_EARLY"));
+        vm.expectRevert(bytes("reveal too early"));
         proposalBook.reveal(actions, descriptionHash, salt);
     }
 
@@ -162,7 +162,7 @@ contract AresTreasurySystemTest is Test {
         vm.warp(block.timestamp + 1 days);
 
         vm.prank(eric);
-        vm.expectRevert(bytes("no commit"));
+        vm.expectRevert(bytes("zero commit"));
         proposalBook.reveal(actions, descriptionHash, saltBad);
     }
 
@@ -285,7 +285,7 @@ contract AresTreasurySystemTest is Test {
         timelock.queue(proposalId, approvals, deadline);
         vm.warp(block.timestamp + 2 days);
 
-        vm.expectRevert(bytes("token not allowed"));
+        vm.expectRevert(bytes("token not allowed "));
         timelock.execute(proposalId, 0);
     }
 

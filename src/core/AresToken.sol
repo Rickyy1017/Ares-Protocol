@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.33;
 
 import {IERC20Metadata} from "../interfaces/IERC20Metadata.sol";
