@@ -1,5 +1,9 @@
+<<<<<<< HEAD:src/interfaces/IERC20Metadata.sol
+pragma solidity ^0.8.33;
+=======
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.13;
+>>>>>>> parent of e96b266 (omooo):src/interfaces/ERC20.sol
 
 contract ERC20 {
    
